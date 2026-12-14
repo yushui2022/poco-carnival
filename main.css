@@ -36,7 +36,7 @@ h1,h1 img{width:100%;display:block}
 h1{filter:drop-shadow(0 .4vw .26vw #09326d54)}
 .tagline{margin-top:.56em;color:#06193a;gap:.35em;font-weight:900;transform:skew(-10deg);font-size:max(17px,1.86em);line-height:1.2;-webkit-text-stroke:.03em;text-shadow:0 2px 0 #aff1ff66;white-space:nowrap}
 .tagline:before,.tagline:after{content:"";height:.5em;width:1.7em;background:repeating-linear-gradient(-55deg,currentColor 0 .19em,transparent .2em .32em);clip-path:polygon(22% 0,100% 0,78% 100%,0 100%);margin:0 .2em}
-.entries{display:flex;align-items:center;justify-content:center;gap:.68em;width:89%;font-size:2.03em;margin-top:1.5em}
+.entries{display:flex;align-items:center;justify-content:center;width:10.8em;font-size:2.2em;margin-top:1.28em}
 .start{position:relative;flex:1;height:2.65em;font-size:1em;isolation:isolate;transform:skew(-9deg);border-radius:.52em;background:linear-gradient(180deg,#ffdf21,#ff9100 62%,#ffbc00 97%);color:var(--ink);border:.105em solid #091427;box-shadow:0 .19em 0 -.08em #071020,0 .34em .52em -.13em #03122f8c,inset 0 0 0 .07em #ffd952;transition:transform .2s}
 .start:before,.start:after{content:"";position:absolute;inset:0 0 .17em;border-radius:.37em;z-index:-1}
 .start:before{background:linear-gradient(176deg,#fff66c -9%,#ffe51b 43%,#ffc000 88%);box-shadow:inset 0 .095em .04em #ffffb4,inset 0 -.055em #ffef81,0 .025em .07em #ff7403}
@@ -75,8 +75,8 @@ h1{filter:drop-shadow(0 .4vw .26vw #09326d54)}
  .intro{inset:0;width:100%;height:100%;display:block;pointer-events:none;animation:none}
  h1,.entries,.tagline,.credit,.pool{position:absolute;left:50%;translate:-50% 0}
  h1{width:min(88vw,45dvh);top:8.5%;animation:arrive .65s cubic-bezier(.2,.7,.3,1.16) both}
- .tagline{top:calc(9.3% + min(44vw,22.5dvh));margin:0;font-size:clamp(16px,min(2.4dvh,4.65vw),26px)}
- .entries{pointer-events:auto;bottom:calc(17.3% + env(safe-area-inset-bottom)*.4);font-size:clamp(19px,min(6.5vw,3.15dvh),35px);width:min(89vw,53dvh)}
+ .tagline{top:calc(9.3% + min(44vw,22.5dvh));margin:0;font-size:clamp(14px,min(2.38dvh,4.65vw),26px)}
+ .entries{pointer-events:auto;bottom:calc(17.3% + env(safe-area-inset-bottom)*.4);font-size:clamp(19px,min(6.5vw,3.15dvh),35px);width:min(80vw,11em);margin-top:0}
  .credit{bottom:calc(12.8% + env(safe-area-inset-bottom)*.4);font-size:clamp(13px,min(1.9dvh,3.7vw),18px);margin:0;white-space:nowrap}
  .pool{font-size:max(12px,min(3.65vw,1.83dvh));gap:1.15em;padding:0 1.1em;height:4.65em;bottom:max(2.1dvh,env(safe-area-inset-bottom)*.8);width:min(92vw,28em)}
  .reward{gap:.7em}.reward strong{font-weight:600}.reward em{font-size:max(11px,.75em)}
@@ -198,13 +198,13 @@ dialog[open] .panel{animation:pop .23s cubic-bezier(.22,.8,.44,1.14)}
 }
 @media(min-aspect-ratio:7/10) and (max-aspect-ratio:11/10){
  .intro h1{left:36%;width:min(62vw,49dvh);top:9%}
- .tagline{left:35%;top:calc(10% + min(31vw,24.5dvh));font-size:min(3.85vw,2.55dvh)}
+ .tagline{left:35%;top:calc(10% + min(31vw,24.5dvh));font-size:min(3.35vw,2.55dvh)}
  .pool,.intro .entries,.intro .credit{left:37%}
  .pool{font-size:min(2.31vw,1.79dvh)}
 }
 @media(max-width:345px) and (max-aspect-ratio:11/10){
  nav button:not(.round){padding:0 .55em}nav button:not(.round) svg{display:none}
- .brand{width:72px}.intro .entries{bottom:18.3%}.credit{bottom:13.9%}
+ .brand{width:72px}.intro .entries{bottom:18.7%}.tagline{font-size:4.3vw}.credit{bottom:13.9%}
  .panel>h2{font-size:23px}.panel>h2:after{width:22px}
 }
 .offline{display:block;font-size:14px;color:var(--blue);margin:12px auto 0;text-align:center;text-underline-offset:4px}
@@ -274,116 +274,15 @@ dialog[open] .panel{animation:pop .23s cubic-bezier(.22,.8,.44,1.14)}
  .playguide,.dash{padding-inline:.9em}
 }
 
-/* POCO Carnival: pinball and shopping are sibling activities. */
-#deals{color:white;background:linear-gradient(#129fff,#0062dd 85%,#2bb2ff);box-shadow:0 .19em 0 -.08em #081f47,0 .34em .52em -.13em #03122f80,inset 0 0 0 .07em #60b4ff}
-#deals:before{background:linear-gradient(176deg,#39cfff -6%,#088afa 42%,#0658d5 92%);box-shadow:inset 0 .09em .04em #afffff,inset 0 -.055em #37c5ff,0 .025em .07em #01389f}
-#deals:after{background-image:repeating-conic-gradient(#002a864f 0 25%,transparent 0 50%)}
-#deals span:before{animation-delay:1.8s}
-#deals svg{width:1.12em;height:1.12em;transform:rotate(-12deg)}
-#dealBadge{position:absolute;top:-1.18em;right:-.64em;padding:.32em .9em;font-size:max(11px,.55em);line-height:1.2;font-style:normal;font-weight:850;letter-spacing:.02em;transform:skew(9deg) rotate(6deg);border:2px solid white;border-radius:100px 100px 100px 4px;color:white;background:linear-gradient(180deg,#ff6b29,#e43113);box-shadow:0 2px 5px #00376a40}
-#deals[data-act=wallet] #dealBadge{color:var(--ink);background:#fff3a2}
-@media(max-aspect-ratio:11/10){
- .intro .entries{font-size:min(5.15vw,2.82dvh,32px);margin:0;gap:.58em;bottom:calc(17.55% + env(safe-area-inset-bottom)*.4)}
- .entries .start{height:2.87em}
- #dealBadge{right:-.45em}
- .tagline{font-size:clamp(14px,min(4.65vw,2.38dvh),26px)}
-}
-@media(min-aspect-ratio:7/10) and (max-aspect-ratio:11/10){
- .intro .entries{width:min(63vw,50dvh)}
- .tagline{font-size:min(3.35vw,2.55dvh)}
-}
-@media(max-height:530px) and (min-aspect-ratio:11/10){
- #dealBadge{font-size:9px;top:-1.18em;border-width:1px}
- .entries{width:95%;margin-top:1em}
-}
-@media(max-width:345px) and (max-aspect-ratio:11/10){
- .intro .entries{bottom:19.3%}
- .tagline{font-size:4.3vw}
-}
 .subhead{font-weight:900;font-size:18px;margin:18px 0 0}
 .panel .subhead+ol{margin-top:8px}
-.walletCard,.awardLink{display:flex;align-items:center;justify-content:center;gap:.45em;width:100%;background:#e2f2ff;border:1px solid #b0d6fc;color:var(--blue);padding:13px 9px;border-radius:12px;font-size:15px}
-.walletCard{justify-content:flex-start;margin-top:18px;padding:16px 14px}
-.walletCard span{margin-left:auto}
-.walletCard b{color:#042756}
-.awardLink{margin:10px auto 0;font-size:14px}
-dialog:is([data-screen=offers],[data-screen=price]){width:min(100vw,512px)}
-.shopTabs{display:flex;padding:4px;margin:18px 0 16px;background:#d9edff;border-radius:12px;box-shadow:inset 0 1px 2px #87bbeb3b}
-.shopTabs button{flex:1;border-radius:9px;height:37px;font-size:15px;color:#2c5581}
-.shopTabs button[aria-pressed=true]{background:white;color:#034fb6;box-shadow:0 2px 4px #20558524;font-weight:850}
-.shopTabs b{font-family:Russo;font-weight:400}
-.tickets{display:grid;gap:10px}
-.ticket{display:flex;align-items:stretch;position:relative;min-height:86px;border-radius:13px;background:#fff;box-shadow:0 2px 0 #2980d339,0 3px 10px #215bb214;isolation:isolate;border:1px solid #b6d5ee;--tear:26%;--a:#268afd;--b:#0040aa;--text:#fff}
-.ticket.coral{--a:#ff8225;--b:#d9330b}
-.ticket.teal{--a:#15b9be;--b:#00669d}
-.ticket.gold{--a:#fff263;--b:#ffab00;--text:#092453}
-.ticket:before,.ticket:after{content:"";position:absolute;width:12px;height:6px;left:var(--tear);translate:-50% 0;top:-1px;border-radius:0 0 8px 8px;background:#f4faff;border:1px solid #c0daee;border-top:0;z-index:2}
-.ticket:after{top:auto;bottom:-1px;transform:rotate(180deg)}
-.value{position:relative;overflow:hidden;display:flex;flex:0 0 var(--tear);justify-content:center;align-items:baseline;padding-top:.76em;font:clamp(21px,6.7vw,30px)/1.2 Russo,sans-serif;letter-spacing:-.03em;background:linear-gradient(140deg,var(--a),var(--b));color:var(--text);border-radius:12px 0 0 12px;text-shadow:0 2px 3px #08326929}
-.value small{font-family:inherit;font-weight:800;font-size:.61em;letter-spacing:0}
-.value:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(#fff6 0 25%,transparent 0 50%) left bottom/17px 17px;mask-image:linear-gradient(20deg,#000,transparent 31%)}
-.terms{flex:1;min-width:0;align-self:center;position:relative;padding:0 5px 0 15px;font-size:16px;border-left:2px dashed #acd2ef}
-.terms em{font-size:10px;vertical-align:2px;font-style:normal;font-weight:750;background:#e0f3ff;color:#065bb3;padding:2px 4px;border-radius:4px;margin-left:5px;white-space:nowrap}
-.terms span{display:block;color:#46627d;font-size:13px;line-height:1.35;margin-top:4px}
-.ticket button{min-width:66px;background:linear-gradient(#ffe84b,#ffc209);height:35px;border-radius:20px;align-self:center;box-shadow:0 2px #dc8600;margin-right:14px;font-size:14px}
-.ticket.taken button{background:#e4f4ff;box-shadow:0 2px #9cc8f8;color:#0458b5}
-.ticket.gold:not(.taken) button{color:white;background:linear-gradient(#1c8df6,#095add);box-shadow:0 2px #0143a1}
-.offerStatus:not(:empty){font-size:14px;color:var(--blue);text-align:center;line-height:1.35;font-weight:650;margin-top:14px}
-.offerStatus:not(:empty)+.action{margin-top:12px}
-.priceHead,.more,.receipt,#available button{display:flex;align-items:center;justify-content:space-between}
-.priceHead{font-size:15px;margin:16px 0 8px}
-.priceHead button{font-size:13px;color:#025abd;padding:.3em 0}
-.priceHead button:disabled{color:#236877}
-#available{display:grid;gap:6px}
-#available button{gap:.45em;background:white;border:1px solid #b8d3ef;border-radius:9px;min-height:42px;padding:8px 12px;font-size:14px;text-align:left}
-#available button:before{content:"";border:1.5px solid #81add8;border-radius:50%;width:12px;height:12px}
-#available button b{margin-left:auto;color:var(--blue);font-weight:750}
-#available button[aria-pressed=true]{background:#e5f4ff;border:1.5px solid #0571ec}
-#available button[aria-pressed=true]:before{box-shadow:inset 0 0 0 2px white;background:#0571ec;border-color:#0571ec}
-#available button:disabled{background:#eff5fa;color:#56708d;font-weight:500;border:1px solid #e4ebf3}
-#available button:disabled b{font-size:12px;color:#58728e;font-weight:500}
-.receipt{margin-top:18px;align-items:flex-end;background:linear-gradient(120deg,#fff699,#ffdb21);padding:14px 17px 12px;border-radius:14px;font-size:14px;font-weight:750}
+.awardLink{display:flex;align-items:center;justify-content:center;gap:.45em;width:100%;background:#e2f2ff;border:1px solid #b0d6fc;color:var(--blue);padding:13px 9px;border-radius:12px;font-size:14px;margin:12px auto 0}
+.receipt{display:flex;justify-content:space-between;margin-top:18px;align-items:flex-end;background:linear-gradient(120deg,#fff699,#ffdb21);padding:14px 17px 12px;border-radius:14px;font-size:14px;font-weight:750}
 .receipt div:last-child{text-align:right}
 .receipt output{display:block;font:clamp(20px,5.4vw,27px)/1.25 Russo,sans-serif;letter-spacing:-.02em}
 .receipt #cut{font-size:19px;line-height:1.5}
-.more{margin-top:15px}
-.more>*{display:flex;gap:5px;color:var(--blue);text-decoration:none;margin:0;padding:4px 0;font-size:14px;font-weight:700}
-@media(max-width:490px){
- dialog[data-screen=offers] .panel,dialog[data-screen=price] .panel{padding-inline:15px}
- dialog[data-screen=offers] h2{font-size:min(24px,6.3vw)}
- .ticket{min-height:76px;--tear:25%}
- .terms{padding-left:9px;font-size:14px}
- .terms span{font-size:11px}
- .ticket button{font-size:13px;min-width:55px;margin-right:9px}
- .value{padding-top:0;align-items:center}
- .terms em{margin-left:4px;padding:1px 3px}
- .shopTabs button{font-size:14px}
-}
-@media(max-width:360px){
- .ticket{--tear:24%}
- .terms{padding-left:7px;font-size:13px}
- .terms em{font-size:9px}
- .ticket button{min-width:46px;margin-right:6px;font-size:12px}
+@media(max-width:390px){
  .receipt{font-size:12px;padding-inline:10px}
- .receipt output{font-size:18px}
- .receipt #cut{font-size:15px}
- dialog[data-screen=offers] h2:after{display:none}
- .value{font-size:19px}
-}
-@media(max-height:690px){
- dialog:is([data-screen=offers],[data-screen=price]){padding-block:7px}
- dialog:is([data-screen=offers],[data-screen=price]) .panel{padding-block:20px 15px}
- dialog:is([data-screen=offers],[data-screen=price]) .close{top:15px}
- .shopTabs{margin:11px 0}
- .shopTabs button{height:31px}
- .tickets{gap:7px}
- .ticket{min-height:clamp(58px,10.3dvh,72px)}
- .value{padding-top:0;align-items:center}
- .offerStatus:not(:empty){margin-top:9px}
- dialog[data-screen=offers] .action{height:44px;margin-top:14px}
- dialog:is([data-screen=offers],[data-screen=price]) .note{margin-top:11px}
- .receipt{margin-top:11px;padding-block:10px}
- .priceHead{margin-top:10px}
- .more{margin-top:9px}
- #available button{min-height:35px;padding-block:6px}
+ .receipt output{font-size:17px}
+ .receipt #cut{font-size:14px}
 }

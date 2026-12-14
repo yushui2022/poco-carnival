@@ -20,7 +20,7 @@ save();
 const fromFriend=new URLSearchParams(location.search).get('invite');
 const invited=fromFriend&&fromFriend!==data.id;
 const targetScore=invited?clamp(parseInt(new URLSearchParams(location.search).get('score'),10)||0,0,9999999):0;
-const offlineLink='<a class="offline" download="POCO-Pinball.html" href="POCO-Pinball.html">下载离线试玩版发给好友</a>';
+const offlineLink='<a class="offline" download="POCO-Pinball.html" href="POCO-Pinball.html?v=2">下载离线试玩版发给好友</a>';
 let game=null,paused=false,screen='',lastFrame=0,raf=0,toastTimer;
 let audio,master;
 function initSound(){
@@ -49,7 +49,6 @@ function confetti(el,n,loop){
  }).join('')
 }
 function syncLobby(){
- Carnival.sync();
  const label=$('#start strong'),credit=$('#credit');
  if(data.unfinished){label.textContent='继续游戏';credit.textContent='上局挑战尚未结束'}
  else if(data.credit){label.textContent='弹珠挑战';credit.innerHTML=targetScore?'好友挑战 · 超过 <b>'+targetScore.toLocaleString()+'</b> 分':'剩余 <b>1</b> 次游戏机会'}
@@ -65,7 +64,7 @@ function modal(id,title,body){
  panel.innerHTML='<button class="close" aria-label="关闭" data-act="close">'+icon('close')+'</button><h2 id="modalTitle">'+title+'</h2>'+body;
  if(!dlg.open)dlg.showModal();
  dlg.scrollTop=0;
- panel.querySelector('[data-initial],input,.action,.close:last-child')?.focus({preventScroll:true});
+ panel.querySelector(id==='price'?'.action':'input,.action,.close:last-child')?.focus({preventScroll:true});
 }
 function hideModal(){screen='';if(dlg.open)dlg.close()}
 function closeModal(){
@@ -95,7 +94,6 @@ function signup(){
 const demo='<p class="note">演示抽奖，奖品和优惠券均不可兑换。</p>';
 function rules(){
  modal('rules','活动规则','<p><b>POCO Carnival · 线上购物嘉年华</b></p>'+
- '<p>线上优惠券可直接领取，试算时每笔订单可选一张。领取购物券不消耗弹珠机会。</p>'+
  '<h3 class="subhead">弹珠挑战</h3><ol>'+
  '<li>首次填写昵称和社媒账号，即可参加一局。每局 45 秒，首次发射后开始计时。</li>'+
  '<li>按住蓄力，松开发射。轻点球台左右两侧或按方向键控制挡板，按空格键可发射或冲击救球。</li>'+
@@ -103,7 +101,7 @@ function rules(){
  '<li>连续碰撞可叠加至 9 倍。点亮三颗星开启双球，最后 10 秒碰撞得分翻倍。掉球后自动补球。</li>'+
  '<li>每局结算时随机抽奖一次，得分仅用于挑战个人纪录。一等奖为 POCO X8 Pro，二等奖为 POCO 九折券。</li>'+
  '<li>分享邀请或复制邀请链接，解锁下一局。机会用完后可再次分享。</li></ol>'+
- action('close','知道了')+action('offers','查看线上优惠','link')+demo);
+ action('close','知道了')+demo);
 }
 const prizes=[
  {title:'POCO X8 Pro',rank:'一等奖',css:'device',desc:'黄色款手机一台'},
@@ -118,8 +116,7 @@ function prizePool(){
 }
 function history(){
  const list=data.prizes.map(v=>prizeRow(prizes[v.type],new Date(v.time).toLocaleDateString('zh-CN')+' · '+v.score.toLocaleString()+' 分')).join('');
- modal('prizes','我的奖励',Carnival.summary()+'<h3 class="subhead">弹珠奖品</h3>'+
- (list?'<div class="history">'+list+'</div>':'<div class="empty">'+icon('gift')+'<p>还没有弹珠奖品，来挑战第一局吧！</p></div>')+startAction()+demo);
+ modal('prizes','我的奖励',(list?'<div class="history">'+list+'</div>':'<div class="empty">'+icon('gift')+'<p>还没有弹珠奖品，来挑战第一局吧！</p></div>')+prizePriceAction()+startAction()+demo);
 }
 function draw(){
  const type=crypto.getRandomValues(new Uint32Array(1))[0]/4294967296<.10?0:1;
@@ -132,7 +129,7 @@ function draw(){
  (targetScore?'<p class="vs">'+(score>targetScore?'已超过好友的 '+targetScore.toLocaleString()+' 分！':'再拿 '+(targetScore-score+1).toLocaleString()+' 分就能超越好友。')+'</p>':'')+
  '<div class="prize"><i class="'+p.css+'"></i><h3>'+p.title+'</h3></div>'+demo+
  action('share',icon('share')+'分享再玩一次')+action('prizes','查看我的奖励','link')+
- (type===1?action('prizePrice',icon('ticket')+' 用九折券试算到手价','awardLink'):action('offers','查看嘉年华购物券','awardLink')));
+ (type===1?prizePriceAction():''));
  confetti($('.shower'),56,false);chord([523,659,784,1047,1319,1568],.098);
 }
 function sharePanel(){
@@ -151,7 +148,7 @@ async function share(method){
  if(screen!=='share')return;
  const url=$('#invite').value;
  if(method==='native'){
-  try{await navigator.share({title:'POCO Carnival',text:'我在 POCO Carnival 弹珠挑战拿到了 '+data.best+' 分，来挑战我，顺便领取嘉年华购物券！',url})}
+  try{await navigator.share({title:'POCO Carnival',text:'我在 POCO Carnival 弹珠挑战拿到了 '+data.best+' 分，来挑战我，看看谁的连击更高！',url})}
   catch(e){if(e.name!=='AbortError'&&$('#shareHint'))$('#shareHint').textContent='暂时无法分享，请复制邀请链接。';return}
  }else{
   let ok=false;
@@ -280,7 +277,7 @@ function resume(){
  hideModal();if(!paused||!game)return;
  paused=false;lastFrame=0;raf=requestAnimationFrame(repaint)
 }
-const actions={...Carnival.actions,close:closeModal,start,rules,prizes:history,pool:prizePool,share:sharePanel,copy:()=>share('copy'),native:()=>share('native'),pause,resume,home:goHome,finish:()=>game?.end(),
+const actions={prizePrice,close:closeModal,start,rules,prizes:history,pool:prizePool,share:sharePanel,copy:()=>share('copy'),native:()=>share('native'),pause,resume,home:goHome,finish:()=>game?.end(),
  sound(){data.audio=!data.audio;save();initSound();if(master)master.gain.value=data.audio ? .44 : 0;syncSounds();if(data.audio)tone(700,.17)}};
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-act]');if(!el)return;

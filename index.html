@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#47baff">
 <title>POCO Carnival · 线上购物嘉年华</title>
-<meta name="description" content="POCO Carnival 线上购物嘉年华。领取手机、配件与全场优惠券，挑战弹珠机，抽取 POCO X8 Pro 和手机九折券。优惠与抽奖均为演示。">
+<meta name="description" content="POCO Carnival 线上购物嘉年华。参与弹珠挑战，抽取 POCO X8 Pro 或手机九折券。奖品与抽奖均为演示。">
 <meta property="og:title" content="POCO Carnival · 线上购物嘉年华">
-<meta property="og:description" content="挑战 45 秒弹珠赛，和好友比拼连击，体验嘉年华领券与抽奖。活动演示，奖品与优惠不可兑换。">
-<meta property="og:image" content="https://yushui2022.github.io/poco-carnival/preview.jpg">
+<meta property="og:description" content="挑战 45 秒弹珠赛，和好友比拼连击，赢 POCO X8 Pro 或购机九折券。活动演示，奖品不可兑换。">
+<meta property="og:image" content="https://yushui2022.github.io/poco-carnival/preview.jpg?v=2">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="art/poco.svg">
 <link rel="preload" as="image" media="(aspect-ratio > 11/10)" href="art/sunshine.webp">
 <link rel="preload" as="image" media="(max-aspect-ratio:11/10)" href="art/sunrise.webp">
 <link rel="preload" as="image" href="art/poco-carnival.webp">
-<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="main.css?v=2">
 <link rel="preload" as="image" fetchpriority="low" href="art/summer.webp">
 <link rel="preload" as="image" fetchpriority="low" href="art/park.webp">
 <script defer src="pinball.js"></script>
-<script defer src="offers.js"></script>
-<script defer src="main.js"></script>
+<script defer src="offers.js?v=2"></script>
+<script defer src="main.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true">
@@ -55,7 +55,6 @@
     <p class="tagline">线上购物嘉年华 · 玩弹珠赢新机</p>
     <div class="entries">
       <button class="start" id="start" data-act="start"><span><svg viewBox="0 0 32 24"><use href="#game"/></svg><strong>弹珠挑战</strong></span></button>
-      <button id="deals" class="start" data-act="offers"><span><svg><use href="#ticket"/></svg><strong>领优惠券</strong></span><i id="dealBadge">3 张可领</i></button>
     </div>
     <p class="credit"><svg><use href="#ticket"/></svg><span id="credit">剩余 <b>1</b> 次游戏机会</span></p>
   </section>
