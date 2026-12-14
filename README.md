@@ -1,12 +1,14 @@
 # POCO Carnival
 
-[打开在线演示](https://yushui2022.github.io/poco-carnival/)
+[Play in English](https://yushui2022.github.io/poco-carnival/en/) · [中文版](https://yushui2022.github.io/poco-carnival/)
+
+Play a 45-second pinball round and challenge a friend to beat your score. Hold Space to charge, release to launch and use the arrow keys to flip. Demo only. Prizes and coupons cannot be redeemed.
 
 线上购物嘉年华的互动原型，包含弹珠挑战、好友分享和抽奖。抽中二等奖后可用九折券试算购机价格。游戏支持手机触控和桌面键盘。按住空格蓄力，松开发射，用左右方向键控制挡板。
 
 本项目仅供演示，请使用虚拟昵称和社媒账号。游戏进度和报名信息只保存在当前浏览器。分享链接包含随机挑战标识与最高分。奖品和优惠券均为模拟内容，不可兑换。
 
-[下载离线试玩版](https://yushui2022.github.io/poco-carnival/POCO-Pinball.html)
+[Download the English edition](https://yushui2022.github.io/poco-carnival/en/POCO-Pinball-EN.html) · [下载中文离线版](https://yushui2022.github.io/poco-carnival/POCO-Pinball.html)
 
 ## 素材
 
