@@ -2,7 +2,11 @@
 
 [Play in English](https://yushui2022.github.io/poco-carnival/en/) · [中文版](https://yushui2022.github.io/poco-carnival/)
 
+Use **EN** or **中文** next to the sound button to switch languages on the home screen.
+
 Play a 45-second pinball round and challenge a friend to beat your score. Hold Space to charge, release to launch and use the arrow keys to flip. Demo only. Prizes and coupons cannot be redeemed.
+
+点首页右上角的 **EN** 或 **中文** 切换语言，保留本机存档和挑战分数。离线文件也支持切换。
 
 线上购物嘉年华的互动原型，包含弹珠挑战、好友分享和抽奖。抽中二等奖后可用九折券试算购机价格。游戏支持手机触控和桌面键盘。按住空格蓄力，松开发射，用左右方向键控制挡板。
 

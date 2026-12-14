@@ -286,3 +286,18 @@ dialog[open] .panel{animation:pop .23s cubic-bezier(.22,.8,.44,1.14)}
  .receipt output{font-size:17px}
  .receipt #cut{font-size:14px}
 }
+
+/* Keep all four lobby controls in one row on narrow phones. */
+#language{padding-inline:1em;font-weight:800}
+@media(max-width:600px){
+ .nav nav{gap:1.2vw}
+ .nav nav button:not(.round){padding-inline:.58em}
+ #language{min-width:3.1em;padding-inline:.58em}
+}
+@media(max-width:386px){
+ #language svg{display:none}
+}
+@media(max-width:368px){
+ .nav nav button:not(.round) svg{display:none}
+ .nav nav button:not(.round){padding-inline:.5em}
+}

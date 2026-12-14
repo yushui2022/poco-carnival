@@ -17,10 +17,22 @@ function save(){
  try{localStorage.setItem(storageKey,JSON.stringify(data))}catch{memoryOnly=true}
 }
 save();
+$('#language').addEventListener('click',()=>{
+ const toEnglish=document.documentElement.lang!=='en';
+ if(document.body.hasAttribute('data-offline')){
+  location.hash=toEnglish?'en':'zh';
+  location.reload();
+  return;
+ }
+ const next=new URL(toEnglish?'./en/':'../',location.href);
+ next.search=location.search;
+ next.hash=location.hash;
+ location.replace(next.href);
+});
 const fromFriend=new URLSearchParams(location.search).get('invite');
 const invited=fromFriend&&fromFriend!==data.id;
 const targetScore=invited?clamp(parseInt(new URLSearchParams(location.search).get('score'),10)||0,0,9999999):0;
-const offlineLink='<a class="offline" download="POCO-Pinball-EN.html" href="POCO-Pinball-EN.html">Download the offline game</a>';
+const offlineLink='<a class="offline" download="POCO-Pinball-EN.html" href="POCO-Pinball-EN.html?v=3">Download the offline game</a>';
 let game=null,paused=false,screen='',lastFrame=0,raf=0,toastTimer;
 let audio,master;
 function initSound(){
