@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#47baff">
+<title>POCO Carnival · 线上购物嘉年华</title>
+<meta name="description" content="POCO Carnival 线上购物嘉年华。领取手机、配件与全场优惠券，挑战弹珠机，抽取 POCO X8 Pro 和手机九折券。优惠与抽奖均为演示。">
+<meta property="og:title" content="POCO Carnival · 线上购物嘉年华">
+<meta property="og:description" content="挑战 45 秒弹珠赛，和好友比拼连击，体验嘉年华领券与抽奖。活动演示，奖品与优惠不可兑换。">
+<meta property="og:image" content="https://yushui2022.github.io/poco-carnival/preview.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="art/poco.svg">
+<link rel="preload" as="image" media="(aspect-ratio > 11/10)" href="art/sunshine.webp">
+<link rel="preload" as="image" media="(max-aspect-ratio:11/10)" href="art/sunrise.webp">
+<link rel="preload" as="image" href="art/poco-carnival.webp">
+<link rel="stylesheet" href="main.css">
+<link rel="preload" as="image" fetchpriority="low" href="art/summer.webp">
+<link rel="preload" as="image" fetchpriority="low" href="art/park.webp">
+<script defer src="pinball.js"></script>
+<script defer src="offers.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true">
+<defs>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M11.5 4 5.8 9H2.5v6h3.3l5.7 5z" fill="currentColor"/><path d="M15.6 8.4a5 5 0 0 1 0 7.2M18.6 5a9.6 9.6 0 0 1 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M11.5 4 5.8 9H2.5v6h3.3l5.7 5z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="5" rx="1.3"/><path d="M4 13v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 8v13M12 8C3 8 4 3 7 2.6 10 2 12 8 12 8Zm0 0c9 0 8-5 5-5.4C14 2 12 8 12 8Z"/></symbol>
+<symbol id="rules" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 8h7m-7 4h7m-7 4h4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+<symbol id="game" viewBox="0 0 32 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M8 2.5c-4 0-5 3-6 8L.7 18c-.8 5 3.5 6 6.3 3l4.1-4.3h9.8L25 21c2.8 3 7 2 6.3-3L30 10.5c-1-5-2-8-6-8ZM7.8 6.2h2.5v2.7H13v2.5h-2.7v2.7H7.8v-2.7H5.1V8.9h2.7Zm16.6.25a1.8 1.8 0 1 0 .01 3.6 1.8 1.8 0 1 0-.01-3.6Zm-4 4a1.8 1.8 0 1 0 .01 3.6 1.8 1.8 0 1 0-.01-3.6Z"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2h7l-7 8h6L6 23l4-10H4z" fill="currentColor"/></symbol>
+<symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6z"/><path d="M15 5v2m0 4v2m0 4v2"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18.5" cy="5" r="3"/><circle cx="18.5" cy="19" r="3"/><path d="m8 10.5 7.6-4m-7.6 7 7.6 4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0Zm0 2H2v1q0 5 4 5m12-6h4v1q0 5-4 5m-6 4v5m-5 1h10"/></symbol>
+</defs></svg>
+<main id="home">
+  <div class="sky"></div>
+  <div class="glint g1"></div><div class="glint g2"></div><div class="glint g3"></div>
+  <div id="confetti" aria-hidden="true"></div>
+  <header class="nav">
+    <img class="brand" src="art/poco.svg" alt="POCO">
+    <nav>
+      <button data-act="rules"><svg><use href="#rules"/></svg>活动规则</button>
+      <button data-act="prizes"><svg><use href="#gift"/></svg>我的奖励</button>
+      <button class="round audio" data-act="sound" aria-label="关闭音效"><svg><use href="#sound"/></svg></button>
+    </nav>
+  </header>
+  <section class="intro">
+    <h1><img src="art/poco-carnival.webp" alt="POCO Carnival"></h1>
+    <p class="tagline">线上购物嘉年华 · 玩弹珠赢新机</p>
+    <div class="entries">
+      <button class="start" id="start" data-act="start"><span><svg viewBox="0 0 32 24"><use href="#game"/></svg><strong>弹珠挑战</strong></span></button>
+      <button id="deals" class="start" data-act="offers"><span><svg><use href="#ticket"/></svg><strong>领优惠券</strong></span><i id="dealBadge">3 张可领</i></button>
+    </div>
+    <p class="credit"><svg><use href="#ticket"/></svg><span id="credit">剩余 <b>1</b> 次游戏机会</span></p>
+  </section>
+  <button class="pool" data-act="pool" aria-label="查看弹珠挑战奖品详情">
+    <span class="reward phone"><i class="device"></i><span><em>一等奖</em><strong>POCO X8 Pro</strong></span></span>
+    <span class="divide"></span>
+    <span class="reward discount"><i class="voucher"></i><span><em>二等奖</em><strong>POCO 9 折券</strong></span></span>
+  </button>
+</main>
+<section id="arena" hidden aria-label="POCO Carnival 弹珠挑战">
+  <div class="arena-image"></div>
+  <div class="gameNav"><img class="brand" src="art/poco.svg" alt="POCO"><button class="round audio" data-act="sound" aria-label="关闭音效"><svg><use href="#sound"/></svg></button><button class="round" data-act="pause" aria-label="暂停游戏"><svg><use href="#pause"/></svg></button></div>
+  <div id="console">
+   <div class="leftHUD">
+    <img src="art/poco-carnival.webp" alt="POCO Carnival">
+    <div class="dash">
+    <div class="scores">
+      <div class="points"><label>本局得分</label><output id="points">000000</output></div>
+      <div><label>剩余时间</label><output id="timer">45<small>s</small></output></div>
+      <div><label>连击</label><output id="combo">×1</output></div>
+    </div>
+    <p class="record"><svg><use href="#trophy"/></svg>最高分 <b id="best">0</b></p>
+    </div>
+   </div>
+   <div id="machine">
+    <canvas id="board" width="1056" height="1584" aria-label="弹珠台，长按空格蓄力，松开发射，按左右方向键控制挡板"></canvas>
+    <div id="callout" aria-live="polite"></div>
+    <div id="power" hidden><div></div></div>
+   </div>
+   <div class="rightHUD">
+     <div class="playguide">
+     <h2><svg><use href="#bolt"/></svg>玩法提示</h2>
+     <p>蓄满力冲上金色环轨，<br>同侧三靶全中 +2,000 分</p>
+     <div><kbd>空格</kbd> 蓄力发射</div>
+     <div><kbd>←</kbd> <kbd>→</kbd> 左右挡板</div>
+     <p id="savetip">掉球后自动补球</p>
+     </div>
+     <div class="controls">
+       <button class="flipper" data-side="0">左挡板</button>
+       <button id="launch"><svg><use href="#bolt"/></svg><span>按住蓄力</span></button>
+       <button class="flipper" data-side="1">右挡板</button>
+     </div>
+   </div>
+  </div>
+</section>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="panel"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>

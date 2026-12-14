@@ -1,0 +1,13 @@
+# POCO Carnival
+
+[打开在线演示](https://yushui2022.github.io/poco-carnival/)
+
+线上购物嘉年华的互动原型，包含弹珠挑战、好友分享、领券和优惠试算。游戏支持手机触控和桌面键盘。按住空格蓄力，松开发射，用左右方向键控制挡板。
+
+本项目仅供演示，请使用虚拟昵称和社媒账号。游戏进度和报名信息只保存在当前浏览器。分享链接包含随机挑战标识与最高分。奖品和优惠券均为模拟内容，不可兑换。
+
+[下载离线试玩版](https://yushui2022.github.io/poco-carnival/POCO-Pinball.html)
+
+## 素材
+
+产品图片来自 [POCO X8 Pro 产品页](https://www.mi.com/global/product/poco-x8-pro/specs/)。POCO 标识与品牌归各自权利人所有。场景与活动标题使用 ImageGen 制作。Russo One 字体的授权见 [OFL.txt](art/OFL.txt)。
